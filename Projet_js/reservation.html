@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Réservations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+    <nav>
+        <div class="logo">🚌 Oba.ma</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="offres.html">Offres</a></li>
+            <li><a href="reservation.html">Réservations</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div id="reservation" class="page active">
+    <h1 style="color: #1e3c72; margin-bottom: 2rem;">Gestion des Réservations</h1>
+
+    <div class="success-message" id="reservationSuccess"></div>
+
+    <button class="btn btn-success" onclick="openReservationModal()">➕ Nouvelle Réservation</button>
+
+    <div class="table-container" style="margin-top: 2rem;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Client</th>
+                    <th>Départ</th>
+                    <th>Destination</th>
+                    <th>Date</th>
+                    <th>Passagers</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="reservationsTableBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Réservation -->
+<div id="reservationModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="reservationModalTitle">Nouvelle Réservation</h2>
+            <span class="close" onclick="closeReservationModal()">&times;</span>
+        </div>
+
+        <form id="reservationForm" onsubmit="submitReservation(event)">
+            <input type="hidden" id="reservationId">
+
+            <div class="form-group">
+                <label>Nom du client *</label>
+                <input type="text" id="resClient">
+                <div class="error-message" id="resClientError">Ce champ est obligatoire</div>
+            </div>
+
+            <div class="form-group">
+                <label>Ville de départ *</label>
+                <select id="resDepart">
+                    <option value="">Sélectionner</option>
+                    <option value="Casablanca">Casablanca</option>
+                    <option value="Rabat">Rabat</option>
+                    <option value="Marrakech">Marrakech</option>
+                    <option value="Fès">Fès</option>
+                    <option value="Tanger">Tanger</option>
+                    <option value="Agadir">Agadir</option>
+                </select>
+                <div class="error-message" id="resDepartError">Veuillez choisir une ville</div>
+            </div>
+
+            <div class="form-group">
+                <label>Destination *</label>
+                <select id="resDestination">
+                    <option value="">Sélectionner</option>
+                    <option value="Casablanca">Casablanca</option>
+                    <option value="Rabat">Rabat</option>
+                    <option value="Marrakech">Marrakech</option>
+                    <option value="Fès">Fès</option>
+                    <option value="Tanger">Tanger</option>
+                    <option value="Agadir">Agadir</option>
+                </select>
+                <div class="error-message" id="resDestinationError">Veuillez choisir une destination</div>
+            </div>
+
+            <div class="form-group">
+                <label>Date de départ *</label>
+                <input type="date" id="resDate">
+                <div class="error-message" id="resDateError">Date obligatoire</div>
+            </div>
+
+            <div class="form-group">
+                <label>Nombre de passagers *</label>
+                <input type="number" id="resPassagers" min="1" value="1">
+                <div class="error-message" id="resPassagersError">Nombre invalide</div>
+            </div>
+
+            <div class="form-group">
+                <label>Statut *</label>
+                <select id="resStatut">
+                    <option value="En attente">En attente</option>
+                    <option value="Confirmée">Confirmée</option>
+                    <option value="Annulée">Annulée</option>
+                </select>
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <button type="button" class="btn btn-danger" onclick="closeReservationModal()">Annuler</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

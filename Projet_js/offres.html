@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+    <nav>
+        <div class="logo">🚌 Oba.ma</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="offres.html">Offres</a></li>
+            <li><a href="reservation.html">Réservations</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+     <div id="offres" class="page active">
+            <h1 style="color: #1e3c72; margin-bottom: 2rem;">Nos Offres</h1>
+            
+            <div class="success-message" id="offreSuccess"></div>
+
+            <button class="btn btn-success" onclick="openOffreModal()">➕ Ajouter une Offre</button>
+
+            <div class="table-container" style="margin-top: 2rem;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Titre</th>
+                            <th>Destination</th>
+                            <th>Prix (DH)</th>
+                            <th>Durée</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="offresTableBody">
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+         <!-- Modal Offre -->
+    <div id="offreModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="offreModalTitle">Ajouter une Offre</h2>
+                <span class="close" onclick="closeOffreModal()">&times;</span>
+            </div>
+            <form id="offreForm" onsubmit="submitOffre(event)">
+                <input type="hidden" id="offreId">
+                
+                <div class="form-group">
+                    <label>Titre *</label>
+                    <input type="text" id="offreTitre" required>
+                    <div class="error-message" id="offreTitreError">Ce champ est obligatoire</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Destination *</label>
+                    <input type="text" id="offreDestination" required>
+                    <div class="error-message" id="offreDestinationError">Ce champ est obligatoire</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Prix (DH) *</label>
+                    <input type="number" id="offrePrix" min="0" required>
+                    <div class="error-message" id="offrePrixError">Prix invalide</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Durée *</label>
+                    <input type="text" id="offreDuree" placeholder="Ex: 3 heures" required>
+                    <div class="error-message" id="offreDureeError">Ce champ est obligatoire</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="offreDescription"></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                    <button type="button" class="btn btn-danger" onclick="closeOffreModal()">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+<script src="script.js"></script>
+
+</body>
+</html>
